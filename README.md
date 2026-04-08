@@ -4,6 +4,13 @@
 
 Turn any Obsidian Vault into an interactive knowledge graph static website.
 
+## Demo
+
+<p align="center">
+  <img src="screenshots/demo-2d.png" alt="2D graph view" width="48%" />
+  <img src="screenshots/demo-3d.png" alt="3D graph view" width="48%" />
+</p>
+
 ## Features
 
 - **Pure static output**: no server required, deploy directly to GitHub Pages, Cloudflare Pages, Vercel, or any static host

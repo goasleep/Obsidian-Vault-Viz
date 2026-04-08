@@ -4,6 +4,13 @@
 
 将任意 Obsidian Vault 转换为交互式知识图谱静态网站。
 
+## 演示
+
+<p align="center">
+  <img src="screenshots/demo-2d.png" alt="2D 图谱视图" width="48%" />
+  <img src="screenshots/demo-3d.png" alt="3D 图谱视图" width="48%" />
+</p>
+
 ## 特性
 
 - **纯静态输出**：无需服务器，可直接部署到 GitHub Pages、Cloudflare Pages、Vercel 等任意静态托管平台
