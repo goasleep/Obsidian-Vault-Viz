@@ -11,6 +11,7 @@ let svg, g, link, node;
 let activeNodeId = null;
 let is3D = false;
 let graph3D = null;
+let hoverNode3D = null;
 
 let timeMin = 0, timeMax = 100, timePlaying = false, timeTimer = null;
 let searchSelectedIndex = -1;
@@ -219,13 +220,28 @@ function dragended(event, d) {
 function highlight(nodeId, on) {
   const neighbor = new Set();
   graphData.links.forEach(l => {
-    if (l.source.id === nodeId) neighbor.add(l.target.id);
-    if (l.target.id === nodeId) neighbor.add(l.source.id);
+    const s = typeof l.source === 'object' ? l.source.id : l.source;
+    const t = typeof l.target === 'object' ? l.target.id : l.target;
+    if (s === nodeId) neighbor.add(t);
+    if (t === nodeId) neighbor.add(s);
   });
   neighbor.add(nodeId);
 
-  node.attr('opacity', d => on ? (neighbor.has(d.id) ? 1 : .12) : filterOpacity(d));
-  link.attr('stroke-opacity', d => on ? ((d.source.id === nodeId || d.target.id === nodeId) ? .9 : .04) : .35);
+  node.selectAll('circle')
+    .attr('opacity', d => on ? (neighbor.has(d.id) ? 1 : 0) : filterOpacity(d))
+    .attr('stroke', d => {
+      if (!on) return 'var(--bg)';
+      if (d.id === nodeId) return '#ffffff';
+      if (neighbor.has(d.id)) return d.color;
+      return 'transparent';
+    })
+    .attr('stroke-width', d => on ? (d.id === nodeId ? 3 : (neighbor.has(d.id) ? 2.5 : 2)) : 2);
+
+  node.selectAll('text')
+    .attr('opacity', d => on ? (neighbor.has(d.id) ? 1 : 0) : filterOpacity(d));
+
+  link.attr('stroke-opacity', d => on ? ((d.source.id === nodeId || d.target.id === nodeId) ? 1 : 0) : .35)
+      .attr('stroke-width', d => on ? ((d.source.id === nodeId || d.target.id === nodeId) ? 2.5 : 1) : 1);
 }
 
 function filterOpacity(d) {
@@ -306,12 +322,41 @@ function setupGraph3D() {
     .graphData(gData)
     .backgroundColor(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#0b0c10')
     .nodeLabel('title')
-    .nodeColor('color')
+    .nodeColor(d => d === hoverNode3D ? '#ffffff' : d.color)
     .nodeRelSize(6)
     .linkOpacity(0.35)
+    .onNodeHover(node => { hoverNode3D = node || null; elem.style.cursor = node ? 'pointer' : 'default'; })
     .onNodeClick(node => openPage(node.id))
     .enableNodeDrag(true)
     .showNavInfo(false);
+
+  bindGraph3DClick();
+}
+
+function bindGraph3DClick() {
+  const canvas = graph3D.renderer().domElement;
+  let downPos = null;
+  canvas.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  canvas.addEventListener('pointerup', e => {
+    if (!downPos) return;
+    const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+    downPos = null;
+    if (dist > 12) return;
+    const rect = canvas.getBoundingClientRect();
+    const mouse = new THREE.Vector2(
+      ((e.clientX - rect.left) / rect.width) * 2 - 1,
+      -((e.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(mouse, graph3D.camera());
+    const nodeMeshes = [];
+    graph3D.scene().traverse(obj => { if (obj.__graphObjType === 'node') nodeMeshes.push(obj); });
+    const intersects = raycaster.intersectObjects(nodeMeshes, true);
+    if (intersects.length) {
+      const node = intersects[0].object.__data;
+      if (node && node.id) openPage(node.id);
+    }
+  }, { passive: true });
 }
 
 // ================= View Toggle =================
