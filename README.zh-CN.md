@@ -21,7 +21,7 @@
 
 | 项目 | 最低版本 | 说明 |
 |------|---------|------|
-| Python | 3.10+ | 核心构建脚本依赖标准库，无需额外 pip 包 |
+| Python | 3.10+ | 核心构建脚本依赖标准库，无需额外 pip 包；可选但推荐使用 uv |
 | 操作系统 | 全平台 | 支持 Linux、macOS、Windows |
 | 浏览器 | 现代浏览器 | 推荐 Chrome / Edge / Firefox / Safari 最新版 |
 
@@ -36,6 +36,20 @@ python --version
 如果系统中同时存在 `python` 和 `python3`，请优先使用 `python3`。
 
 ### 可选：创建独立虚拟环境（推荐）
+
+#### 使用 uv（最快，推荐）
+
+如果你已安装 [uv](https://docs.astral.sh/uv/)：
+
+```bash
+cd /home/smith/Project/Obsidian-Vault-Viz
+
+# 一键创建虚拟环境并安装
+uv venv
+uv pip install -e .
+```
+
+#### 使用 venv + pip（标准方式）
 
 为避免与系统 Python 环境冲突，可以在项目目录下创建虚拟环境：
 
@@ -60,13 +74,16 @@ python -m venv .venv
 git clone https://github.com/<your-username>/Obsidian-Vault-Viz.git
 cd Obsidian-Vault-Viz
 
-# 方式一：使用 pip 安装为可调用命令（推荐）
+# 方式一：使用 uv 安装（最快，推荐）
+uv pip install -e .
+
+# 方式二：使用 pip 安装为可调用命令
 pip install -e .
 
 # 安装后可直接使用命令行入口
 vault-viz /path/to/your/vault -o ./dist
 
-# 方式二：不安装，直接运行模块
+# 方式三：不安装，直接运行模块
 python3 -m vault_viz /path/to/your/vault -o ./dist
 ```
 
@@ -166,7 +183,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install -e .
+        run: uv pip install -e .
       - name: Build site
         run: python3 -m vault_viz ./example-vault -o ./dist --base-url "/${{ github.event.repository.name }}/"
       - name: Upload artifact

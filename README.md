@@ -21,7 +21,7 @@ Turn any Obsidian Vault into an interactive knowledge graph static website.
 
 | Item | Minimum | Notes |
 |------|---------|-------|
-| Python | 3.10+ | Core build script relies on the standard library only, no extra pip packages |
+| Python | 3.10+ | Core build script relies on the standard library only, no extra pip packages; `uv` is optional but recommended |
 | OS | All platforms | Linux, macOS, Windows |
 | Browser | Modern browsers | Latest Chrome / Edge / Firefox / Safari recommended |
 
@@ -36,6 +36,20 @@ python --version
 If both `python` and `python3` exist, prefer `python3`.
 
 ### Optional: create an isolated virtual environment (recommended)
+
+#### Using `uv` (fastest, recommended)
+
+If you have [uv](https://docs.astral.sh/uv/) installed:
+
+```bash
+cd /home/smith/Project/Obsidian-Vault-Viz
+
+# Create a virtual environment and install in one go
+uv venv
+uv pip install -e .
+```
+
+#### Using `venv` + `pip` (standard)
 
 To avoid conflicts with the system Python environment:
 
@@ -60,13 +74,16 @@ This project is a pure-Python tool; no Node.js or third-party pip dependencies a
 git clone https://github.com/<your-username>/Obsidian-Vault-Viz.git
 cd Obsidian-Vault-Viz
 
-# Option 1: install via pip as a callable command (recommended)
+# Option 1: install via uv (fastest, recommended)
+uv pip install -e .
+
+# Option 2: install via pip as a callable command
 pip install -e .
 
 # After installation, use the CLI entrypoint directly
 vault-viz /path/to/your/vault -o ./dist
 
-# Option 2: run as a module without installing
+# Option 3: run as a module without installing
 python3 -m vault_viz /path/to/your/vault -o ./dist
 ```
 
@@ -166,7 +183,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install -e .
+        run: uv pip install -e .
       - name: Build site
         run: python3 -m vault_viz ./example-vault -o ./dist --base-url "/${{ github.event.repository.name }}/"
       - name: Upload artifact
