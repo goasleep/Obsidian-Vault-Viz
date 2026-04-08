@@ -533,13 +533,13 @@ function refreshView() {
 // ================= Theme =================
 function setupTheme() {
   const btn = document.getElementById('theme-toggle');
-  const saved = localStorage.getItem('vault-viz-theme');
+  const saved = localStorage.getItem('obsidian-vault-viz-theme');
   if (saved) document.documentElement.setAttribute('data-theme', saved);
   btn.addEventListener('click', () => {
     const curr = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = curr === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('vault-viz-theme', next);
+    localStorage.setItem('obsidian-vault-viz-theme', next);
     if (is3D && graph3D) {
       graph3D.backgroundColor(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (next === 'dark' ? '#0b0c10' : '#f7f8fa'));
     }

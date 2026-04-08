@@ -1,5 +1,5 @@
 [project]
-name = "vault-viz"
+name = "Obsidian-Vault-Viz"
 version = "0.1.0"
 description = "Turn any Obsidian Vault into an interactive knowledge graph website."
 requires-python = ">=3.10"

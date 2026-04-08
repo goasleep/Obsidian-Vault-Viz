@@ -1,4 +1,4 @@
-"""CLI entry point for vault-viz."""
+"""CLI entry point for Obsidian-Vault-Viz."""
 
 import argparse
 import sys
