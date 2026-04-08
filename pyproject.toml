@@ -1,0 +1,8 @@
+[project]
+name = "vault-viz"
+version = "0.1.0"
+description = "Turn any Obsidian Vault into an interactive knowledge graph website."
+requires-python = ">=3.10"
+
+[project.scripts]
+vault-viz = "vault_viz.__main__:main"

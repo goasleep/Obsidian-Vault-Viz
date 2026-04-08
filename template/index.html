@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault Viz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/3d-force-graph@1.73.0/dist/3d-force-graph.min.js"></script>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">VAULT VIZ</div>
+      <div class="search-wrap">
+        <input id="search-input" type="text" placeholder="搜索笔记..." autocomplete="off">
+        <div id="search-results" class="search-results"></div>
+      </div>
+      <div class="top-controls">
+        <button id="cluster-toggle" class="btn-icon active" title="切换目录聚类">⛶</button>
+        <button id="tag-filter-btn" class="btn-icon" title="标签过滤">#</button>
+        <button id="view-toggle" class="btn-icon" title="切换2D/3D">3D</button>
+        <button id="theme-toggle" class="btn-icon" title="切换主题">◐</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div id="graph-container" class="graph-container"></div>
+      <div id="galaxy-container" class="galaxy-container" style="display:none;"></div>
+
+      <div id="tag-panel" class="tag-panel">
+        <div class="tag-panel-header">
+          <strong>标签过滤</strong>
+          <button id="tag-panel-close" class="btn-icon" style="width:28px;height:28px;" aria-label="关闭">×</button>
+        </div>
+        <div id="tag-list" class="tag-list"></div>
+        <div class="tag-panel-actions">
+          <button id="tag-select-all" class="btn-text">全选</button>
+          <button id="tag-select-none" class="btn-text">全不选</button>
+        </div>
+      </div>
+
+      <div id="time-panel" class="time-panel">
+        <div class="time-panel-header">
+          <strong>时间生长</strong>
+          <span id="time-current" class="time-current">-</span>
+        </div>
+        <input id="time-slider" type="range" min="0" max="100" value="100" step="1">
+        <div class="time-actions">
+          <button id="time-play" class="btn-text">▶ 播放</button>
+          <button id="time-reset" class="btn-text">重置</button>
+        </div>
+      </div>
+
+      <aside id="drawer" class="drawer">
+        <button id="drawer-close" class="drawer-close" aria-label="关闭">×</button>
+        <div id="drawer-content" class="drawer-content">
+          <div class="empty-state">
+            <p>点击图谱中的节点阅读笔记</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:#f59e0b"></span>来源</div>
+      <div class="legend-item"><span class="dot" style="background:#22d3ee"></span>实体</div>
+      <div class="legend-item"><span class="dot" style="background:#a78bfa"></span>概念</div>
+      <div class="legend-item"><span class="dot" style="background:#fb923c"></span>查询</div>
+      <div class="legend-item"><span class="dot" style="background:#34d399"></span>综合</div>
+      <div class="legend-item"><span class="dot" style="background:#94a3b8"></span>其他</div>
+    </div>
+
+    <div id="help-modal" class="help-modal">
+      <div class="help-panel">
+        <div class="help-header">
+          <strong>键盘快捷键</strong>
+          <button id="help-close" class="btn-icon" style="width:28px;height:28px;" aria-label="关闭">×</button>
+        </div>
+        <div class="help-list">
+          <div class="help-row"><kbd>/</kbd><span>聚焦搜索框</span></div>
+          <div class="help-row"><kbd>Esc</kbd><span>关闭面板 / 退出搜索</span></div>
+          <div class="help-row"><kbd>↓</kbd><span>下一个搜索结果</span></div>
+          <div class="help-row"><kbd>↑</kbd><span>上一个搜索结果</span></div>
+          <div class="help-row"><kbd>Enter</kbd><span>打开选中的笔记</span></div>
+          <div class="help-row"><kbd>?</kbd><span>显示快捷键帮助</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>
